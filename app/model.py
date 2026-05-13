@@ -1,9 +1,11 @@
 # app/model.py
 
+import argparse
 import tempfile
 import time
 from pathlib import Path
 
+import uvicorn
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -104,3 +106,12 @@ def generate(
 
     finally:
         Path(tmp_path).unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", type=str, default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8080)
+    args = parser.parse_args()
+
+    uvicorn.run("app.main:app", host=args.host, port=args.port)

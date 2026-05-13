@@ -138,7 +138,7 @@ OLLAMA_LOCAL_MODEL="gemma4:latest"
 ## Web App
 
 ```bash
-uv run uvicorn app.main:app --port 8080
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8080
 ```
 
 Открыть: <http://localhost:8080>
