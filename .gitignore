@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Dev tools
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDEs
+.idea/
+.vscode/
+
+# Vim
+*~
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Heavy data - not in git
+data/raw/
+data/subset_images/
+data/cc3m_semantic_subset_wcag/images/
+data/embeddings/
+data/*.npy
+data/*.npz
+data/sanity_check/
+data/experiment_10k/
+data/full_train/
+
+# Base model and merged model
+models/Qwen2.5-VL-7B-Instruct-4bit/
+models/qwen25vl_wcag_merged/
+
+# Intermediate adapter checkpoints only
+models/adapter_10k/
+models/adapter_32k/
+models/sanity_adapter/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Misc
+*.log
+*.sqlite3
+*.db
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+Thumbs.db

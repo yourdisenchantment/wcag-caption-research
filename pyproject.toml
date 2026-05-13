@@ -1,0 +1,56 @@
+[project]
+name = "wcag-caption-research"
+version = "0.1.0"
+description = "Data-centric WCAG image captioning via LoRA fine-tuning"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+
+dependencies = [
+    "datasets",
+    "polars",
+    "numpy",
+    "safetensors",
+    "python-dotenv",
+    "pillow",
+    "tqdm",
+    "loguru",
+]
+
+[dependency-groups]
+clustering = [
+    "intelliant-core",
+    "pynndescent",
+    "umap-learn",
+    "scipy",
+    "stealth-requests",
+]
+annotation = ["sentence-transformers", "openai", "google-genai", "aiohttp"]
+ml = [
+    "torch",
+    "torchvision",
+    "transformers",
+    "peft",
+    "accelerate",
+    "huggingface-hub",
+    "qwen-vl-utils",
+]
+apple = ["mlx", "mlx-lm", "mlx-vlm"]
+notebooks = ["jupyter", "matplotlib", "ipywidgets"]
+app = ["fastapi", "uvicorn", "python-multipart"]
+dev = ["ruff", "pre-commit"]
+
+[tool.uv.pip]
+torch-backend = "auto"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true

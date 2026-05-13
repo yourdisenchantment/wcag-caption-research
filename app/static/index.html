@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>WCAG Caption</title>
+        <link rel="stylesheet" href="/static/styles/styles.css">
+    </head>
+
+    <body>
+        <div class="app">
+
+            <header class="header">
+                <h1>WCAG Caption</h1>
+                <span class="subtitle">Генерация описаний изображений</span>
+            </header>
+
+            <main class="main">
+
+                <div class="chat" id="chat">
+                    <div class="welcome">
+                        <p>Прикрепите изображение и отправьте сообщение</p>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <div class="image-preview" id="image-preview" hidden>
+                        <img id="preview-img" src="" alt="preview">
+                        <button class="remove-image" id="remove-image">x</button>
+                    </div>
+
+                    <div class="input-box">
+                        <div class="input-toolbar">
+                            <label class="attach-btn" for="image-input" title="Прикрепить изображение">
+                                <input type="file" id="image-input" accept="image/*" hidden>
+                                Прикрепить
+                            </label>
+
+                            <select class="adapter-select" id="adapter-select">
+                                <option value="none">Без адаптера</option>
+                                <option value="sanity_500">Sanity 500</option>
+                                <option value="train_10k" selected>Train 10K</option>
+                                <option value="train_32k">Train 32K</option>
+                            </select>
+                        </div>
+
+                        <div class="textarea-row">
+                            <textarea id="prompt-input"
+                                placeholder="Напишите сообщение или просто прикрепите изображение..."
+                                rows="1"></textarea>
+                            <button class="send-btn" id="send-btn" title="Отправить (Enter)">
+                                Enter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer class="footer">
+                <span>Research project - MIT License</span>
+                <a href="https://github.com/your-username/wcag-caption-research" target="_blank">GitHub</a>
+            </footer>
+
+        </div>
+
+        <script src="/static/scripts/script.js"></script>
+    </body>
+
+</html>
