@@ -37,7 +37,16 @@ ml = [
 apple = ["mlx", "mlx-lm", "mlx-vlm"]
 notebooks = ["jupyter", "matplotlib", "ipywidgets"]
 app = ["fastapi", "uvicorn", "python-multipart"]
-dev = ["ruff", "pre-commit"]
+dev = [
+    "ruff",
+    "pre-commit",
+    "commitizen",
+    "pyright",
+    "bandit",
+    "vulture",
+    "deptry",
+    "scipy-stubs",
+]
 
 [tool.uv.pip]
 torch-backend = "auto"
@@ -47,10 +56,30 @@ line-length = 120
 target-version = "py314"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "W", "UP"]
-ignore = []
+select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Pre-existing issues pending cleanup; scoped so new code stays checked.
+"scripts/annotate_images.py" = ["SIM105", "RUF005", "RUF059"]
+"scripts/collect_images.py" = ["C401"]
+"notebooks/*.ipynb" = ["C408", "B905", "SIM108", "C401"]
 
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
 docstring-code-format = true
+
+[tool.pyright]
+include = ["app", "scripts", "utils"]
+pythonVersion = "3.14"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.1.0"
+version_files = ["pyproject.toml:version"]
+tag_format = "v$version"
+annotated_tag = true

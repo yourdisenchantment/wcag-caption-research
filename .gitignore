@@ -60,6 +60,9 @@ models/sanity_adapter/
 .env.*
 !.env.example
 
+# Session workspace (OpenCode TASK.md, REVIEW.md, etc.)
+tmp/
+
 # Misc
 *.log
 *.sqlite3
